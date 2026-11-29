@@ -1,12 +1,13 @@
-﻿//Skapar variabler
+﻿//Skapar variabler som används för att spara temperatur, vindhastighet, beräknat resultat och vald enhet
 double temperatur = 0;
 double vindhastighet = 0;
 double wct = 0;
 string enhet;
 
-//Variabler som kontrollerar om inmatningen är giltig
+//Styr om programmet ska fortsätta köras eller avslutas.
 bool programmetKör = true;
 
+//Upprepar menyn så att användaren kan göra fler beräknaingar.
 while(programmetKör)
 {
     Console.WriteLine("WIND CHILL CALCULATOR");
@@ -14,14 +15,17 @@ while(programmetKör)
     Console.WriteLine("2. Avsluta");
     Console.Write("Ditt val: ");
 
+    //Läser in användarens menyval
     string val = Console.ReadLine()?.Trim() ?? "";
     Console.WriteLine("Du skrev in menyval: [" + val + "]");
 
     switch (val)
     {
+        //Startar beräkningen av Wind Chill.
         case "1":
             Console.WriteLine("Du har valt att beräkna Wind Chill.");
 
+            //Kontrollerar att användaren inmatningar är giltiga.
             bool giltigTemperatur = false;
             bool giltigVindhastighet = false;
             bool giltigEnhet = false;
@@ -29,6 +33,7 @@ while(programmetKör)
             //Läser in temperaturen som användaren skrivit in
             Console.Write("Ange utetemperatur i Celsius: ");
 
+            //Fortsätter fråga tills användaren skriver in ett giltigt tal.
             while (!giltigTemperatur)
             {
                 if (double.TryParse(Console.ReadLine(), out temperatur))
@@ -46,6 +51,7 @@ while(programmetKör)
             //Läser in vindhastigheten som användaren skrivit in
             Console.Write("Ange vindhastighet: ");
 
+            //Kontrollerar att vindhastigheten är ett giltigt och positivt tal eller noll.
             while (!giltigVindhastighet)
             {
                 if (double.TryParse(Console.ReadLine(), out vindhastighet))
@@ -102,6 +108,7 @@ while(programmetKör)
                 //Visar resultatet med en decimal
                 Console.WriteLine("Wind chill-faktorn är " + wct.ToString("F1") + " grader.");
 
+                //Klassificerar resultatet utifrån hur kallt det känns.
                 if(wct > -25)
                 {
                     Console.WriteLine("Klassificering: Kallt");
@@ -122,11 +129,13 @@ while(programmetKör)
 
             break;
 
+        //Avslutar programmet när användaren väljer alt 2.
         case "2":
             Console.WriteLine("Programmet avslutas. Hejdå!");
             programmetKör = false;
             break;
 
+        //Hanterar menyval som inte finns.
         default:
             Console.WriteLine("Ogiltigt val! Var vänlig att försöka igen.");
             break;
